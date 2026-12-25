@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Radhika Travel World — Project Check & Fixes</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #141311;
+    --gold: #c59a3d;
+    --gold-light: #f6eed5;
+    --border: #e2d4b7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141311; --ink: #faf8f4; --border: #2e2a24; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: ui-sans-serif, system-ui, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6;
+    padding: 24px;
+  }
+  .max-wrap { max-width: 720px; margin: 0 auto; }
+  header {
+    border-bottom: 2px solid var(--border); padding-bottom: 20px; margin-bottom: 28px;
+  }
+  h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .tag { color: #a67b24; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; margin-bottom: 8px; display: block; }
+  .brand-note { color: #6b6253; font-size: 14px; }
+  h2 { font-size: 20px; margin: 26px 0 10px; color: #1f1d19; }
+  p { margin: 0 0 14px; color: #474137; }
+  ul { margin: 8px 0 16px; padding-left: 20px; color: #474137; }
+  li { margin-bottom: 6px; }
+  .card {
+    border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px;
+    background: #ffffff; margin-bottom: 18px; box-shadow: 0 8px 24px -12px rgba(20,19,17,0.08);
+  }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; padding: 2px 9px; border-radius: 999px; margin-right: 8px;
+  }
+  .fixed { background: #faf8f4; color: #141311; }
+  .fixed .badge { background: #fff7e6; color: #845f1a; border: 1px solid #eaddb2; }
+  .fixed .label { color: #6b6253; font-size: 12.5px; font-weight: 600; margin-top: 6px; }
+  .fixed .code {
+    background: #f4efe5; border: 1px solid #e2d4b7; border-radius: 10px;
+    padding: 10px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; color: #1f1d19; overflow-x: auto; margin-top: 6px;
+  }
+  .fixed .file { color: #c59a3d; font-weight: 700; font-size: 12px; margin-top: 10px; display: block; }
+  .runbox {
+    border: 1px dashed var(--border); border-radius: 12px; padding: 16px 20px;
+    background: #f4efe5; margin-top: 20px;
+  }
+  .runbox .cmd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #ffffff;
+    border: 1px solid #dcd6c4; border-radius: 8px; padding: 8px 12px;
+    font-size: 13px; display: inline-block; margin-top: 8px;
+  }
+  footer {
+    margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--border);
+    color: #8e8473; font-size: 13px;
+  }
+  a { color: #a67b24; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="max-wrap">
+  <header>
+    <span class="tag">Radhika Travel World</span>
+    <h1>Project Check &amp; Fixes — Complete</h1>
+    <p class="brand-note">Luxury bespoke travel website · React + Vite + Tailwind + Framer Motion</p>
+  </header>
+
+  <div class="card">
+    <h2>What I checked</h2>
+    <ul>
+      <li>Read every component, page, data file, and config in <code>src/</code></li>
+      <li>Verified Tailwind config, PostCSS, Vite config, and <code>index.html</code></li>
+      <li>Confirmed all 11 image assets exist in <code>public/images/</code></li>
+      <li>Ran <code>npm run build</code> — builds successfully with zero errors</li>
+    </ul>
+  </div>
+
+  <div class="card fixed">
+    <h2>Two bugs found and fixed</h2>
+
+    <div style="margin-bottom: 14px;">
+      <span class="badge fixed">Mobile menu</span>
+      <span class="label">File: <code>src/components/Navbar.jsx</code></span>
+      <p style="margin-top: 6px;">Tapping a nav link in the mobile drawer did not close the drawer — it stayed open after navigation.</p>
+      <span class="file">Fix: added <code>onClick={() =&gt; setMobileOpen(false)}</code> to each mobile nav link.</span>
+    </div>
+
+    <div>
+      <span class="badge fixed">Hero parallax</span>
+      <span class="label">File: <code>src/pages/HomePage.jsx</code></code></span>
+      <p style="margin-top: 6px;">The hero image/text parallax never animated because <code>useScroll({ target: heroRef })</code> measured scrolling inside the hero section itself, which isn't a scroll container — so <code>scrollYProgress</code> never changed.</p>
+      <span class="file">Fix: changed to page-level <code>useScroll()</code> and adjusted transform ranges so the hero image and text parallax smoothly as you scroll down.</span>
+    </div>
+  </div>
+
+  <div class="runbox">
+    <h2>How to run it locally</h2>
+    <p>From the project folder <code>d:\give\TW-NEW</code>:</p>
+    <div class="cmd">npm install</div>
+    <div class="cmd">npm run dev</div>
+    <p>Then open the URL Vite shows (usually <code>http://localhost:5173</code>).</p>
+    <p>For a production build:</p>
+    <div class="cmd">npm run build</div>
+    <div class="cmd">npm run preview</div>
+  </div>
+
+  <footer>
+    This page documents the checks and fixes done on your <b>Radhika Travel World</b> project. <br>
+    The actual site runs on your machine via Vite — this Artifact page is just a summary with a private link you can keep.
+  </footer>
+</div>
+</body>
+</html>
