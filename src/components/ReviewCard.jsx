@@ -8,7 +8,7 @@ export default function ReviewCard({ review, featured = false, index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.6, delay: Math.min(index * 0.06, 0.24), ease: [0.22, 1, 0.36, 1] }}
-      className={`relative rounded-[24px] p-7 flex flex-col h-full transition-all duration-500 border ${
+      className={`relative rounded-[22px] sm:rounded-[24px] p-5 sm:p-7 flex flex-col h-full transition-all duration-500 border ${
         featured
           ? 'bg-noir-900 text-ivory border-gold-500/35 shadow-elevated'
           : 'bg-white text-noir-900 border-sand/80 shadow-soft hover:border-gold-400/70 hover:shadow-elevated'

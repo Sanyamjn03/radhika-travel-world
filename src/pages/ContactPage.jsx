@@ -28,8 +28,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-ivory min-h-screen pt-28 pb-24">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <div className="bg-ivory min-h-screen pt-24 sm:pt-28 pb-20 sm:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <SectionHeading
           eyebrow="Private Concierge"
           title="Let’s Plan Your Next"
@@ -40,7 +40,7 @@ export default function ContactPage() {
         <div className="mt-14 grid lg:grid-cols-12 gap-10">
           {/* Contact Details Column */}
           <Reveal className="lg:col-span-5 space-y-5">
-            <div className="rounded-[28px] bg-noir-950 text-ivory p-8 border border-gold-500/30 noir-grain shadow-elevated">
+            <div className="rounded-[26px] sm:rounded-[28px] bg-noir-950 text-ivory p-6 sm:p-8 border border-gold-500/30 noir-grain shadow-elevated">
               <div className="font-script text-3xl text-gold-300 leading-none">
                 With Radhika
               </div>
@@ -132,7 +132,7 @@ export default function ContactPage() {
 
           {/* Inquiry Form Column */}
           <Reveal delay={0.12} className="lg:col-span-7">
-            <div className="rounded-[28px] bg-white border border-sand/80 shadow-soft p-7 sm:p-10">
+            <div className="rounded-[26px] sm:rounded-[28px] bg-white border border-sand/80 shadow-soft p-5 sm:p-10">
               {sent ? (
                 <div className="text-center py-14">
                   <div className="w-16 h-16 mx-auto rounded-full bg-gold-100 border border-gold-300 flex items-center justify-center text-gold-700 mb-5">

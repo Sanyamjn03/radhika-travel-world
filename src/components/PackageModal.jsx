@@ -42,7 +42,7 @@ export default function PackageModal({ pkg, onClose, onInquire }) {
   return (
     <AnimatePresence>
       {pkg && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6">
+        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-6">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -54,37 +54,37 @@ export default function PackageModal({ pkg, onClose, onInquire }) {
 
           {/* Modal Dialog */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+            initial={{ opacity: 0, scale: 0.96, y: 36 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.4, ease: LUXURY_EASE }}
-            className="relative w-full max-w-4xl max-h-[90vh] bg-ivory rounded-[28px] overflow-hidden shadow-2xl border border-gold-400/40 flex flex-col"
+            exit={{ opacity: 0, scale: 0.96, y: 36 }}
+            transition={{ duration: 0.35, ease: LUXURY_EASE }}
+            className="relative w-full max-w-4xl max-h-[92svh] sm:max-h-[90vh] bg-ivory rounded-t-[28px] sm:rounded-[28px] overflow-hidden shadow-2xl border border-gold-400/40 flex flex-col"
           >
             {/* Close Button */}
             <button
               onClick={onClose}
               aria-label="Close package details"
-              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-noir-950/75 text-ivory hover:bg-gold-500 hover:text-noir-950 backdrop-blur flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-noir-950/75 text-ivory hover:bg-gold-500 hover:text-noir-950 backdrop-blur flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Scrollable body */}
-            <div className="overflow-y-auto flex-1">
+            <div className="overflow-y-auto flex-1 overscroll-contain">
               {/* Hero banner */}
-              <div className="relative h-64 sm:h-80 overflow-hidden bg-cream">
+              <div className="relative h-56 sm:h-80 overflow-hidden bg-cream">
                 <img
                   src={pkg.image}
                   alt={pkg.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-noir-950/85 via-noir-950/30 to-transparent" />
-                <div className="absolute bottom-5 left-6 right-6 text-ivory">
+                <div className="absolute inset-0 bg-gradient-to-t from-noir-950/90 via-noir-950/35 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6 text-ivory">
                   <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="px-3 py-1 rounded-full bg-gold-500 text-noir-950 text-[11px] font-semibold uppercase tracking-[0.14em]">
+                    <span className="px-3 py-1 rounded-full bg-gold-500 text-noir-950 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em]">
                       {pkg.badge}
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ivory/20 backdrop-blur text-[12px]">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ivory/20 backdrop-blur text-[11px] sm:text-[12px]">
                       <Star className="w-3.5 h-3.5 fill-gold-300 text-gold-300" />
                       {pkg.rating.toFixed(1)} ({pkg.reviewsCount} reviews)
                     </span>
@@ -92,29 +92,29 @@ export default function PackageModal({ pkg, onClose, onInquire }) {
                   <h3 className="font-display text-2xl sm:text-4xl font-medium leading-tight">
                     {pkg.title}
                   </h3>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ivory/85">
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-gold-300" /> {pkg.destination}
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-ivory/85">
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-300" /> {pkg.destination}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-gold-300" /> {pkg.duration}
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-300" /> {pkg.duration}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 text-gold-300" /> Best: {pkg.bestSeason}
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-300" /> Best: {pkg.bestSeason}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Users className="w-4 h-4 text-gold-300" /> {pkg.groupSize}
+                    <span className="inline-flex items-center gap-1">
+                      <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-300" /> {pkg.groupSize}
                     </span>
                   </div>
                 </div>
               </div>
 
               {/* Body Content */}
-              <div className="p-6 sm:p-8">
-                <p className="text-[15px] leading-relaxed text-noir-700">{pkg.summary}</p>
+              <div className="p-5 sm:p-8">
+                <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-noir-700">{pkg.summary}</p>
 
                 {/* Tabs */}
-                <div className="mt-6 flex items-center gap-2 border-b border-sand">
+                <div className="mt-5 sm:mt-6 flex items-center gap-1 sm:gap-2 border-b border-sand overflow-x-auto no-scrollbar">
                   {[
                     { id: 'itinerary', label: 'Day-by-Day Itinerary' },
                     { id: 'highlights', label: 'Inclusions & Highlights' },
@@ -122,7 +122,7 @@ export default function PackageModal({ pkg, onClose, onInquire }) {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`relative px-4 py-3 text-sm font-semibold transition-colors cursor-pointer ${
+                      className={`relative px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                         activeTab === tab.id ? 'text-noir-950' : 'text-noir-500 hover:text-noir-800'
                       }`}
                     >
@@ -153,11 +153,11 @@ export default function PackageModal({ pkg, onClose, onInquire }) {
                             key={item.day}
                             className="flex gap-4 p-4 rounded-2xl bg-white border border-sand/70 hover:border-gold-400/60 transition-colors"
                           >
-                            <div className="shrink-0 w-14 h-14 rounded-2xl bg-champagne flex flex-col items-center justify-center border border-gold-300/60">
-                              <span className="text-[9px] uppercase tracking-[0.18em] text-gold-800 font-semibold">
+                            <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-champagne flex flex-col items-center justify-center border border-gold-300/60">
+                              <span className="text-[8.5px] sm:text-[9px] uppercase tracking-[0.16em] text-gold-800 font-semibold">
                                 Day
                               </span>
-                              <span className="font-display text-xl font-semibold text-noir-950 leading-none">
+                              <span className="font-display text-lg sm:text-xl font-semibold text-noir-950 leading-none">
                                 {String(item.day).padStart(2, '0')}
                               </span>
                             </div>
@@ -200,30 +200,30 @@ export default function PackageModal({ pkg, onClose, onInquire }) {
             </div>
 
             {/* Sticky Bottom Bar */}
-            <div className="px-6 sm:px-8 py-4 bg-white border-t border-sand flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="text-[10.5px] uppercase tracking-[0.18em] text-noir-500">
-                  All-Inclusive Starting Price
+            <div className="px-4 sm:px-8 py-3.5 sm:py-4 bg-white border-t border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-baseline justify-between sm:block">
+                <div className="text-[10px] sm:text-[10.5px] uppercase tracking-[0.16em] text-noir-500">
+                  Starting Price
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display text-2xl sm:text-3xl font-semibold text-noir-950">
                     {formatINR(pkg.price)}
                   </span>
-                  <span className="text-xs text-noir-400 line-through">
+                  <span className="text-xs text-noir-400 line-through hidden min-[380px]:inline">
                     {formatINR(pkg.originalPrice)}
                   </span>
-                  <span className="text-xs text-noir-600">/ person</span>
+                  <span className="text-[11px] sm:text-xs text-noir-600">/ person</span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 flex-wrap">
+              <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-noir-900/20 text-noir-900 text-xs font-semibold uppercase tracking-[0.08em] hover:border-gold-500 hover:bg-gold-50 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-full border border-noir-900/20 text-noir-900 text-[11.5px] sm:text-xs font-semibold uppercase tracking-[0.08em] hover:border-gold-500 hover:bg-gold-50 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-gold-700" />
+                  <MessageCircle className="w-4 h-4 text-gold-700 shrink-0" />
                   WhatsApp
                 </a>
                 <button
@@ -231,7 +231,7 @@ export default function PackageModal({ pkg, onClose, onInquire }) {
                     onClose();
                     onInquire?.(pkg.title);
                   }}
-                  className="btn-gold px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-[0.08em] shadow-gold cursor-pointer"
+                  className="btn-gold px-4 sm:px-6 py-3 rounded-full text-[11.5px] sm:text-xs font-semibold uppercase tracking-[0.06em] sm:tracking-[0.08em] shadow-gold cursor-pointer whitespace-nowrap"
                 >
                   Customize & Book
                 </button>

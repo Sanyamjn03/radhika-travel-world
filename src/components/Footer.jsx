@@ -22,9 +22,9 @@ export default function Footer({ onOpenInquiry }) {
       {/* Subtle warm radial glow */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gold-500/10 rounded-full blur-3xl" />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-12">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 pt-14 sm:pt-20 pb-20 sm:pb-12">
         {/* Top CTA strip */}
-        <div className="rounded-[28px] border border-gold-500/25 bg-noir-900/70 backdrop-blur p-8 sm:p-10 mb-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="rounded-[24px] sm:rounded-[28px] border border-gold-500/25 bg-noir-900/70 backdrop-blur p-6 sm:p-10 mb-12 sm:mb-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="max-w-xl">
             <div className="font-script text-3xl text-gold-300 leading-none mb-1">
               With Radhika
@@ -34,16 +34,16 @@ export default function Footer({ onOpenInquiry }) {
               <span className="italic text-gold-light">timeless memory?</span>
             </h3>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-3">
             <button
               onClick={() => onOpenInquiry?.()}
-              className="btn-gold px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.1em] cursor-pointer"
+              className="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.1em] cursor-pointer text-center"
             >
               Plan My Trip
             </button>
             <Link
               to="/packages"
-              className="px-7 py-3.5 rounded-full border border-gold-400/40 text-gold-200 hover:bg-gold-500/10 text-xs font-semibold uppercase tracking-[0.1em] transition-colors inline-flex items-center gap-2"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-full border border-gold-400/40 text-gold-200 hover:bg-gold-500/10 text-xs font-semibold uppercase tracking-[0.1em] transition-colors inline-flex items-center justify-center gap-2"
             >
               Explore Packages <ArrowRight className="w-4 h-4" />
             </Link>

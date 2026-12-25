@@ -40,11 +40,11 @@ export default function Navbar({ onOpenInquiry }) {
           : 'bg-gradient-to-b from-noir-950/65 via-noir-950/30 to-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3 group shrink-0">
+        <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
           <div
-            className={`relative w-12 h-12 rounded-full overflow-hidden ring-2 transition-all duration-500 bg-[#fdfbf7] shadow-md ${
+            className={`relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 transition-all duration-500 bg-[#fdfbf7] shadow-md ${
               solidHeader
                 ? 'ring-gold-500/80 group-hover:ring-gold-600'
                 : 'ring-gold-300/90 group-hover:ring-gold-200'
@@ -58,14 +58,14 @@ export default function Navbar({ onOpenInquiry }) {
           </div>
           <div className="leading-none">
             <div
-              className={`font-display text-lg sm:text-[21px] font-semibold tracking-[0.01em] transition-colors ${
+              className={`font-display text-[17px] sm:text-[21px] font-semibold tracking-[0.01em] transition-colors ${
                 solidHeader ? 'text-noir-950' : 'text-ivory'
               }`}
             >
               Radhika
             </div>
             <div
-              className={`text-[9.5px] sm:text-[10px] uppercase tracking-[0.26em] font-medium mt-1 transition-colors ${
+              className={`text-[9px] sm:text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.26em] font-medium mt-1 transition-colors ${
                 solidHeader ? 'text-gold-700' : 'text-gold-200'
               }`}
             >
@@ -157,7 +157,7 @@ export default function Navbar({ onOpenInquiry }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: LUXURY_EASE }}
-            className="lg:hidden overflow-hidden bg-ivory border-t border-gold-500/20"
+            className="lg:hidden overflow-y-auto max-h-[calc(100svh-68px)] bg-ivory border-t border-gold-500/20"
           >
             <div className="px-6 py-6 flex flex-col gap-2">
               {NAV_ITEMS.map((item) => (

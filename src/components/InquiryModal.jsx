@@ -47,7 +47,7 @@ export default function InquiryModal({ isOpen, initialDestination = '', onClose 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -56,21 +56,21 @@ export default function InquiryModal({ isOpen, initialDestination = '', onClose 
             className="absolute inset-0 bg-noir-950/70 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 36 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 20 }}
+            exit={{ opacity: 0, scale: 0.96, y: 36 }}
             transition={{ duration: 0.35, ease: LUXURY_EASE }}
-            className="relative w-full max-w-lg rounded-[28px] bg-ivory border border-gold-400/40 shadow-2xl overflow-hidden"
+            className="relative w-full max-w-lg max-h-[92svh] overflow-y-auto overscroll-contain rounded-t-[28px] sm:rounded-[28px] bg-ivory border border-gold-400/40 shadow-2xl"
           >
             <button
               onClick={onClose}
               aria-label="Close inquiry modal"
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream hover:bg-champagne flex items-center justify-center text-noir-800 transition-colors cursor-pointer"
+              className="sticky sm:absolute top-4 right-4 ml-auto mt-4 mr-4 sm:m-0 z-10 w-9 h-9 rounded-full bg-cream hover:bg-champagne flex items-center justify-center text-noir-800 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="p-7 sm:p-8">
+            <div className="px-5 pb-6 pt-0 sm:p-8">
               {submitted ? (
                 <div className="text-center py-8">
                   <div className="w-16 h-16 mx-auto rounded-full bg-gold-100 border border-gold-300 flex items-center justify-center text-gold-700 mb-5">

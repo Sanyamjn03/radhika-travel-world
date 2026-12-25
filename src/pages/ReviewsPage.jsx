@@ -75,8 +75,8 @@ export default function ReviewsPage({ reviews, onAddReview }) {
   };
 
   return (
-    <div className="bg-ivory min-h-screen pt-28 pb-24">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <div className="bg-ivory min-h-screen pt-24 sm:pt-28 pb-20 sm:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <SectionHeading
           eyebrow="Guest Testimonials"
           title="Verified Traveler"
@@ -91,7 +91,7 @@ export default function ReviewsPage({ reviews, onAddReview }) {
               initial={{ opacity: 0, y: -16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
-              className="fixed top-24 left-1/2 -translate-x-1/2 z-[65] px-5 py-3 rounded-full bg-noir-950 text-gold-200 border border-gold-400/50 shadow-elevated flex items-center gap-2.5 text-sm"
+              className="fixed top-20 sm:top-24 left-1/2 -translate-x-1/2 z-[65] w-[calc(100%-2rem)] max-w-md px-5 py-3 rounded-2xl sm:rounded-full bg-noir-950 text-gold-200 border border-gold-400/50 shadow-elevated flex items-center justify-center gap-2.5 text-sm text-center"
             >
               <CheckCircle2 className="w-4 h-4 text-gold-400" />
               Thank you! Your review is now live on this page.
@@ -100,7 +100,7 @@ export default function ReviewsPage({ reviews, onAddReview }) {
         </AnimatePresence>
 
         {/* Rating Summary Card */}
-        <Reveal delay={0.12} className="mt-12 rounded-[30px] bg-noir-950 text-ivory border border-gold-500/30 shadow-elevated p-7 sm:p-10 relative overflow-hidden noir-grain">
+        <Reveal delay={0.12} className="mt-10 sm:mt-12 rounded-[26px] sm:rounded-[30px] bg-noir-950 text-ivory border border-gold-500/30 shadow-elevated p-5 sm:p-10 relative overflow-hidden noir-grain">
           <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold-500/15 blur-3xl" />
           <div className="relative grid lg:grid-cols-12 gap-8 items-center">
             {/* Big Score */}
@@ -109,7 +109,7 @@ export default function ReviewsPage({ reviews, onAddReview }) {
                 Overall Experience
               </div>
               <div className="mt-2 flex items-baseline justify-center lg:justify-start gap-2">
-                <span className="font-display text-6xl font-medium text-gold-light">
+                <span className="font-display text-5xl sm:text-6xl font-medium text-gold-light">
                   {avgRating}
                 </span>
                 <span className="text-xl text-ivory/50">/ 5.0</span>
@@ -168,8 +168,8 @@ export default function ReviewsPage({ reviews, onAddReview }) {
         </Reveal>
 
         {/* Category Filter Tabs */}
-        <Reveal delay={0.18} className="mt-12 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2 p-1.5 rounded-full bg-cream border border-sand/80">
+        <Reveal delay={0.18} className="mt-10 sm:mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 p-2 sm:p-1.5 rounded-2xl sm:rounded-full bg-cream border border-sand/80">
             {REVIEW_FILTERS.map((tab) => {
               const active = filter === tab;
               return (
@@ -214,7 +214,7 @@ export default function ReviewsPage({ reviews, onAddReview }) {
       {/* Write Review Modal */}
       <AnimatePresence>
         {formOpen && (
-          <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -223,11 +223,11 @@ export default function ReviewsPage({ reviews, onAddReview }) {
               className="absolute inset-0 bg-noir-950/70 backdrop-blur-sm"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 36 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 20 }}
+              exit={{ opacity: 0, scale: 0.96, y: 36 }}
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
-              className="relative w-full max-w-lg rounded-[28px] bg-ivory border border-gold-400/50 shadow-2xl p-7 sm:p-8 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-lg rounded-t-[28px] sm:rounded-[28px] bg-ivory border border-gold-400/50 shadow-2xl p-5 sm:p-8 max-h-[92svh] overflow-y-auto overscroll-contain"
             >
               <button
                 onClick={() => setFormOpen(false)}

@@ -16,7 +16,7 @@ export default function FloatingWhatsApp() {
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.96 }}
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 px-4 py-3 rounded-full bg-noir-950 text-gold-200 border border-gold-400/50 shadow-[0_14px_34px_-10px_rgba(13,12,11,0.5)] hover:bg-gold-500 hover:text-noir-950 transition-colors"
+      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 group flex items-center gap-2 sm:gap-2.5 px-3.5 py-3 sm:px-4 rounded-full bg-noir-950 text-gold-200 border border-gold-400/50 shadow-[0_14px_34px_-10px_rgba(13,12,11,0.5)] hover:bg-gold-500 hover:text-noir-950 transition-colors"
     >
       <span className="relative flex h-2.5 w-2.5">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

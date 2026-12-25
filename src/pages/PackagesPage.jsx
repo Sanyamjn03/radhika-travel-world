@@ -65,9 +65,9 @@ export default function PackagesPage({ onSelectPackage, onOpenInquiry }) {
   };
 
   return (
-    <div className="bg-ivory min-h-screen pt-28 pb-24">
+    <div className="bg-ivory min-h-screen pt-24 sm:pt-28 pb-20 sm:pb-24">
       {/* Header */}
-      <section className="relative max-w-7xl mx-auto px-5 sm:px-8">
+      <section className="relative max-w-7xl mx-auto px-4 sm:px-8">
         <SectionHeading
           eyebrow="Explore The World"
           title="Handcrafted Tour"
@@ -143,7 +143,7 @@ export default function PackagesPage({ onSelectPackage, onOpenInquiry }) {
               );
             })}
 
-            <div className="ml-auto text-xs text-noir-500 font-medium">
+            <div className="w-full sm:w-auto sm:ml-auto pt-1 sm:pt-0 text-xs text-noir-500 font-medium">
               Showing <span className="font-semibold text-noir-950">{filteredPackages.length}</span>{' '}
               {filteredPackages.length === 1 ? 'journey' : 'journeys'}
             </div>
@@ -209,7 +209,7 @@ export default function PackagesPage({ onSelectPackage, onOpenInquiry }) {
             </div>
             <button
               onClick={() => onOpenInquiry?.()}
-              className="btn-gold px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.12em] shrink-0 shadow-gold cursor-pointer"
+              className="btn-gold w-full sm:w-auto px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.12em] shrink-0 shadow-gold cursor-pointer text-center"
             >
               Design My Itinerary
             </button>

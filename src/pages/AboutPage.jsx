@@ -18,8 +18,8 @@ const ICON_MAP = {
 
 export default function AboutPage({ onOpenInquiry }) {
   return (
-    <div className="bg-ivory min-h-screen pt-28 pb-24">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <div className="bg-ivory min-h-screen pt-24 sm:pt-28 pb-20 sm:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Hero Split */}
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-6">
@@ -61,8 +61,8 @@ export default function AboutPage({ onOpenInquiry }) {
           </Reveal>
 
           <Reveal delay={0.14} className="lg:col-span-6 flex justify-center">
-            <div className="relative p-8 sm:p-12 rounded-[36px] bg-white border border-gold-300/60 shadow-elevated max-w-md w-full text-center">
-              <div className="w-56 h-56 sm:w-64 sm:h-64 mx-auto rounded-full overflow-hidden ring-4 ring-gold-400/60 shadow-gold bg-[#fdfbf7]">
+            <div className="relative p-6 sm:p-12 rounded-[28px] sm:rounded-[36px] bg-white border border-gold-300/60 shadow-elevated max-w-md w-full text-center">
+              <div className="w-44 h-44 sm:w-64 sm:h-64 mx-auto rounded-full overflow-hidden ring-4 ring-gold-400/60 shadow-gold bg-[#fdfbf7]">
                 <img
                   src={BRAND.logo}
                   alt={BRAND.name}
